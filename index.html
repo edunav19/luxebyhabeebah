@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+   <link rel="icon" type="image/x-icon" href="logo.jpg">
+  <title>Modest Luxe by Habeebah | Premium Islamic Wear</title>
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- RESET & GLOBAL ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      background: #fef8f0;
+      color: #2c2418;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ---------- NAVBAR / LOGO AT TOP ---------- */
+    .navbar {
+      background: #1a3a2f;
+      color: white;
+      padding: 0.8rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* logo area: image + text */
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo-area img {
+      height: 55px;
+      width: auto;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .logo-text h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .logo-text .by-habeebah {
+      font-size: 0.7rem;
+      opacity: 0.85;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 700px) {
+      .navbar .container {
+        flex-direction: column;
+        text-align: center;
+      }
+      .logo-area {
+        justify-content: center;
+      }
+      .nav-links {
+        justify-content: center;
+      }
+    }
+
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      display: inline-block;
+      background: #c2783d;
+      color: white;
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn:hover {
+      background: #a55e2c;
+      transform: scale(0.98);
+    }
+    .btn-wa {
+      background: #25D366;
+    }
+    .btn-wa:hover {
+      background: #1da15a;
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section {
+      padding: 3rem 0;
+      border-bottom: 1px solid #f0e4d8;
+    }
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      color: #1a3a2f;
+      font-weight: 600;
+      position: relative;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 3px;
+      background: #c2783d;
+      margin: 0.5rem auto 0;
+      border-radius: 4px;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #f4ede4 0%, #f5e6d8 100%);
+      text-align: center;
+      padding: 3rem 0;
+    }
+    .hero h2 {
+      font-size: 2rem;
+      color: #1a3a2f;
+      margin-bottom: 0.2rem;
+    }
+    .hero .big-by {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #c2783d;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+    .hero .tagline {
+      font-size: 1rem;
+      color: #5a4a38;
+      font-weight: 500;
+      margin: 1rem 0;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    /* CTA BOX */
+    .cta-section {
+      background: #1a3a2f;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      border-radius: 32px;
+      margin: 1.5rem 0;
+    }
+    .cta-section h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .cta-section p {
+      margin-bottom: 1rem;
+      opacity: 0.9;
+    }
+
+    /* PRODUCTS GRID */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .product-card {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: 0.25s ease;
+      border: 1px solid #f0e4d8;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 30px rgba(0,0,0,0.1);
+    }
+    .product-img {
+      width: 100%;
+      height: 260px;
+      background: #f6eee6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-info {
+      padding: 1.2rem;
+      text-align: center;
+    }
+    .product-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1a3a2f;
+      margin-bottom: 0.5rem;
+    }
+    .size-select {
+      margin: 0.8rem 0;
+      padding: 0.5rem;
+      border-radius: 30px;
+      border: 1px solid #e0cbb8;
+      background: #fffaf5;
+      font-size: 0.85rem;
+      width: 100%;
+      text-align: center;
+    }
+    .order-btn {
+      background: #25D366;
+      color: white;
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      justify-content: center;
+    }
+    .order-btn:hover {
+      background: #1da15a;
+    }
+    .share-btn {
+      background: #c2783d;
+      margin-top: 0.6rem;
+    }
+    .share-btn:hover {
+      background: #a55e2c;
+    }
+
+    /* TOGGLE (retail / wholesale) */
+    .wholesale-toggle {
+      text-align: center;
+      margin: 1rem 0 0.5rem;
+    }
+    .toggle-switch {
+      background: #e8ddd0;
+      display: inline-flex;
+      border-radius: 50px;
+      overflow: hidden;
+    }
+    .toggle-option {
+      padding: 0.6rem 1.5rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .toggle-option.active {
+      background: #1a3a2f;
+      color: white;
+    }
+    .type-message {
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      color: #c2783d;
+      font-weight: 500;
+    }
+
+    /* ORDER STEPS */
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .step {
+      background: white;
+      border-radius: 28px;
+      padding: 1.2rem;
+      text-align: center;
+      flex: 1;
+      min-width: 140px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+      border: 1px solid #ede0d2;
+    }
+    .step i {
+      font-size: 1.8rem;
+      color: #c2783d;
+      margin-bottom: 0.5rem;
+    }
+
+    /* CONTACT & BANK */
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: #fffaf2;
+      padding: 1.8rem;
+      border-radius: 32px;
+    }
+    .contact-info, .bank-details, .group-info {
+      flex: 1;
+      min-width: 220px;
+    }
+    .bank-details, .group-info {
+      background: #fef5e9;
+      padding: 1rem;
+      border-radius: 24px;
+    }
+    .free-delivery {
+      background: #d9e6d4;
+      text-align: center;
+      padding: 0.6rem;
+      border-radius: 40px;
+      margin-top: 1rem;
+      font-weight: 600;
+      color: #1a3a2f;
+    }
+    footer {
+      background: #1a3a2f;
+      color: #e2e0d4;
+      text-align: center;
+      padding: 2rem 0;
+    }
+    footer a {
+      color: #f5cfb3;
+      text-decoration: none;
+    }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25D366;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 99;
+    }
+    .whatsapp-float a {
+      color: white;
+    }
+
+    @media (max-width: 550px) {
+      .section-title { font-size: 1.6rem; }
+      .hero .big-by { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========================================================= -->
+<!--  NAVBAR WITH LOGO (place your logo.png inside images/ folder) -->
+<!-- ========================================================= -->
+<div class="navbar">
+  <div class="container">
+    <div class="logo-area">
+      <!-- LOGO IMAGE: the code looks for images/logo.png -->
+      <img src="images/logo.png" alt="Modest Luxe Logo" onerror="this.style.display='none'">
+      <div class="logo-text">
+        <h1>Modest Luxe</h1>
+        <div class="by-habeebah">by Habeebah</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#products">Catalogue</a>
+      <a href="#order">Order</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- HERO SECTION -->
+  <section id="home" class="hero">
+    <div class="container">
+      <h2>Modest Luxe</h2>
+      <div class="big-by">by Habeebah</div>
+      <div class="tagline"> Modest style, quality you can trust </div>
+      <p style="max-width:600px; margin:0.5rem auto;">Premium Islamic wear — Niqabs, Jilbab, Abaya, Caps, Socks, Gloves, Sleeves, Jalabia & quality fabrics.</p>
+      <div class="hero-buttons">
+        <a href="#products" class="btn"><i class="fas fa-store"></i> Browse Catalogue</a>
+        <a href="https://wa.me/+2347025926618" target="_blank" class="btn btn-wa"><i class="fab fa-whatsapp"></i> Chat Directly</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <div class="container">
+    <div class="cta-section">
+      <h3> Ready to Elevate Your Modest Style?</h3>
+      <p>Browse our premium collection and place your order today! Wholesale & Retail available.</p>
+      <a href="https://wa.me/+2347025926618" target="_blank" class="btn btn-wa"><i class="fab fa-whatsapp"></i> Order Now on WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- RETAIL / WHOLESALE TOGGLE -->
+  <div class="container wholesale-toggle">
+    <div class="toggle-switch" id="typeToggle">
+      <span class="toggle-option active" data-type="retail"> Retail</span>
+      <span class="toggle-option" data-type="wholesale">Wholesale</span>
+    </div>
+    <div class="type-message" id="typeMessage"> Contact us for prices on WhatsApp</div>
+  </div>
+
+  <!-- PRODUCT CATALOGUE SECTION -->
+  <!-- ========================================================= -->
+  <!-- TO ADD YOUR PRODUCT IMAGES:                               -->
+  <!-- 1. Create a folder named "images" next to this HTML file  -->
+  <!-- 2. Put your product pictures inside "images" folder       -->
+  <!-- 3. Name them exactly as below:                            -->
+  <!--    niqab.jpg, jilbab.jpg, caps_female.jpg, caps_male.jpg,  -->
+  <!--    socks.jpg, gloves.jpg, sleeves.jpg, jalabia.jpg, fabrics.jpg -->
+  <!-- 4. The website will automatically show them               -->
+  <!-- ========================================================= -->
+  <section id="products">
+    <div class="container">
+      <h3 class="section-title">Our Collection</h3>
+      <div class="products-grid" id="productsGrid"></div>
+      <p style="text-align:center; margin-top:1rem; font-size:0.8rem; color:#a07c5a;">
+      
+    </div>
+  </section>
+
+  <!-- ORDER STEPS -->
+  <section id="order">
+    <div class="container">
+      <h3 class="section-title">How to Order</h3>
+      <div class="steps">
+        <div class="step"><i class="fas fa-search"></i><h4>1. Browse</h4><p>Select your favorite item</p></div>
+        <div class="step"><i class="fas fa-arrows-alt-h"></i><h4>2. Choose Size</h4><p>Pick the right fit</p></div>
+        <div class="step"><i class="fab fa-whatsapp"></i><h4>3. Click Order</h4><p>Message us on WhatsApp</p></div>
+        <div class="step"><i class="fas fa-truck"></i><h4>4. Get Delivery</h4><p>Nationwide shipping</p></div>
+      </div>
+      <div class="free-delivery">
+        FREE DELIVERY NATIONWIDE (Nigeria) — Ibadan & Akure pickup also available
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT, BANK DETAILS & GROUP -->
+  <section id="contact">
+    <div class="container">
+      <h3 class="section-title">Connect With Us</h3>
+      <div class="contact-flex">
+        <div class="contact-info">
+          <h4><i class="fas fa-address-card"></i> Modest Luxe by Habeebah</h4>
+          <p><i class="fas fa-phone-alt"></i> <strong>WhatsApp / Call:</strong> <a href="tel:+2347025926618">07025926618</a></p>
+          <p><i class="fab fa-whatsapp"></i> <strong>Chat now:</strong> <a href="https://wa.me/+2347025926618" target="_blank">Click to message</a></p>
+          <p><i class="fas fa-map-marker-alt"></i> <strong>Locations:</strong> Ibadan & Akure</p>
+          <p><i class="fas fa-truck"></i> <strong>Delivery:</strong> Nationwide (Nigeria)</p>
+        </div>
+        <div class="bank-details">
+          <h4><i class="fas fa-university"></i> Bank Transfer</h4>
+          <p><i class="fas fa-user"></i> <strong>Account Name:</strong> HASSAN ABIBAT OMOLAYOSI</p>
+          <p><i class="fas fa-credit-card"></i> <strong>Account Number:</strong> 7025926618</p>
+          <p><i class="fas fa-building"></i> <strong>Bank:</strong> Opay</p>
+          <p><i class="fas fa-check-circle"></i> After payment, send proof via WhatsApp to confirm order.</p>
+        </div>
+        <div class="group-info">
+          <h4><i class="fab fa-whatsapp"></i> Join Our WhatsApp Group</h4>
+          <p>Get updates on new arrivals every week!</p>
+          <a href="https://chat.whatsapp.com/JytxjDTzYTzBwzYIVvJc7s" target="_blank" class="btn btn-wa" style="margin-top:0.5rem; display:inline-block; font-size:0.8rem;"><i class="fab fa-whatsapp"></i> Join Group</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Modest Luxe by Habeebah — Premium Islamic Wear</p>
+    <p style="margin-top:0.5rem;"> Modest style, quality you can trust </p>
+    <p style="margin-top:0.5rem;">
+      <a href="#home">Home</a> | 
+      <a href="#products">Catalogue</a> | 
+      <a href="#order">Order</a> | 
+      <a href="https://wa.me/+2347025926618" target="_blank">WhatsApp</a>
+    </p>
+  </div>
+</footer>
+
+<div class="whatsapp-float">
+  <a href="https://wa.me/+2347025926618" target="_blank"><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<script>
+  // ------------- PRODUCT LIST -------------
+  // Each product has: name, image path (inside images/), sizes array
+  const productsCatalog = [
+    { name: "Premium Niqab", img: "niq.jpg", sizes: ["In Sizes"] },
+    { name: "Jilbab / Abaya", img: "abaya.jpg", sizes: ["S", "M", "L", "XL"] },
+    { name: "Female wear", img: "female.jpg", sizes: ["Free Size"] },
+    { name: "Male Cap (Taja)", img: "cap.jpg", sizes: ["Free Size"] },
+    { name: "Comfort Socks", img: "socks.jpg", sizes: ["In Sizes"] },
+    { name: "Soft Gloves", img: "gloves.jpg", sizes: ["One Size"] },
+    { name: "Hand Sleeves", img: "sleeve.jpg", sizes: ["In Sizes"] },
+    { name: "Premium Jalabia", img: "alfa.jpg", sizes: ["S", "M", "L", "XL", "XXL"] },
+    { name: "Quality Fabrics", img: "fabric.jpg", sizes: ["By Yard", "Full Piece"] }
+  ];
+
+  let activeOrderType = "retail";   // retail or wholesale
+
+  // Function to render product cards dynamically
+  function buildProductGrid() {
+    const gridContainer = document.getElementById("productsGrid");
+    if (!gridContainer) return;
+    gridContainer.innerHTML = "";
+
+    productsCatalog.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "product-card";
+
+      // Size selector or display
+      let sizeHtml = "";
+      if (item.sizes.length === 1) {
+        sizeHtml = `<div style="padding:0.5rem; font-size:0.85rem; color:#6b5a48;">📏 ${item.sizes[0]}</div>`;
+      } else {
+        sizeHtml = `<select class="size-select" data-idx="${idx}">
+          <option value="">Select Size</option>
+          ${item.sizes.map(sz => `<option value="${sz}">${sz}</option>`).join('')}
+        </select>`;
+      }
+
+      card.innerHTML = `
+        <div class="product-img">
+          <img src="${item.img}" alt="${item.name}" onerror="this.src='https://placehold.co/400x400?text=Add+Image+Soon'">
+        </div>
+        <div class="product-info">
+          <div class="product-name">${item.name}</div>
+          ${sizeHtml}
+          <button class="order-btn" data-product-name="${item.name}" data-idx="${idx}">
+            <i class="fab fa-whatsapp"></i> Order on WhatsApp
+          </button>
+          <button class="order-btn share-btn" data-share-name="${item.name}">
+            <i class="fas fa-share-alt"></i> Share Product
+          </button>
+        </div>
+      `;
+      gridContainer.appendChild(card);
+    });
+
+    // Attach event listeners for order buttons
+    document.querySelectorAll(".order-btn:not(.share-btn)").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const prodName = btn.getAttribute("data-product-name");
+        const prodIdx = btn.getAttribute("data-idx");
+        const parentCard = btn.closest(".product-card");
+        const sizeDropdown = parentCard.querySelector(".size-select");
+        let chosenSize = "Not specified";
+
+        if (sizeDropdown) {
+          chosenSize = sizeDropdown.value || "Not specified";
+        } else {
+          // fixed size (one size)
+          const productInfo = productsCatalog[prodIdx];
+          if (productInfo && productInfo.sizes.length === 1) {
+            chosenSize = productInfo.sizes[0];
+          }
+        }
+
+        const orderTypeLabel = activeOrderType === "retail" ? "Retail" : "Wholesale";
+        const whatsappMsg = ` *ORDER REQUEST* %0A Product: ${prodName}%0A📏 Size: ${chosenSize}%0A Type: ${orderTypeLabel}%0A Location: Ibadan/Akure%0A Please provide price & availability.`;
+        
+        // open WhatsApp
+        window.open(`https://wa.me/+2347025926618?text=${whatsappMsg}`, "_blank");
+
+        // INVENTORY NUDGE (smart alert after multiple clicks)
+        let clickCount = localStorage.getItem(`click_${prodName}`) || 0;
+        clickCount = Number(clickCount) + 1;
+        localStorage.setItem(`click_${prodName}`, clickCount);
+        if (clickCount >= 3) {
+          setTimeout(() => {
+            const userConfirm = confirm(`"${prodName}" has received ${clickCount} order clicks! Mark as sold?`);
+            if (userConfirm) {
+              localStorage.setItem(`sold_${prodName}`, "true");
+              alert(` ${prodName} marked as sold.`);
+            } else {
+              localStorage.setItem(`click_${prodName}`, 0);
+            }
+          }, 120);
+        }
+      });
+    });
+
+    // share buttons functionality
+    document.querySelectorAll(".share-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const shareProduct = btn.getAttribute("data-share-name");
+        const shareText = `Check out ${shareProduct} from Modest Luxe by Habeebah! Contact 07025926618 to order.`;
+        if (navigator.share) {
+          navigator.share({
+            title: "Modest Luxe by Habeebah",
+            text: shareText
+          }).catch(() => {});
+        } else {
+          alert("Copy this message: " + shareText);
+        }
+      });
+    });
+  }
+
+  // ---------- RETAIL / WHOLESALE TOGGLE ----------
+  function initBuyTypeToggle() {
+    const toggleBtns = document.querySelectorAll(".toggle-option");
+    const msgElement = document.getElementById("typeMessage");
+    if (!toggleBtns.length) return;
+
+    toggleBtns.forEach(btn => {
+      btn.addEventListener("click", function() {
+        toggleBtns.forEach(b => b.classList.remove("active"));
+        this.classList.add("active");
+        activeOrderType = this.getAttribute("data-type");
+        if (activeOrderType === "wholesale") {
+          msgElement.innerHTML = " Wholesale mode: Special bulk pricing — chat with us!";
+        } else {
+          msgElement.innerHTML = " Retail mode: Contact us for prices & ordering.";
+        }
+      });
+    });
+  }
+
+  // run all
+  buildProductGrid();
+  initBuyTypeToggle();
+</script>
+
+<!-- 
+  ============================================================
+  INSTRUCTION SUMMARY FOR YOUR IMAGES:
+  ------------------------------------------------------------
+  1. Create a folder named "images" in the same location as this file.
+  2. Put your logo inside that folder and name it: logo.png
+  3. Put your product images inside "images" and use EXACT names:
+       niqab.jpg
+       jilbab.jpg
+       caps_female.jpg
+       caps_male.jpg
+       socks.jpg
+       gloves.jpg
+       sleeves.jpg
+       jalabia.jpg
+       fabrics.jpg
+  4. If an image is missing, a temporary "Add Image Soon" placeholder will appear.
+  5. To change any product, edit the "productsCatalog" array in the JavaScript section.
+  ============================================================
+-->
+</body>
+</html>
